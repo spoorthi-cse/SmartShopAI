@@ -1,0 +1,238 @@
+/* ============================================================
+   SmartShop AI — PREMIUM UI (Upgraded)
+   Dark SaaS + Glassmorphism + Glow Effects
+   ============================================================ */
+
+/* ---------- ROOT ---------- */
+:root {
+  --bg-main: #050509;
+  --bg-soft: #0d0d15;
+  --glass: rgba(255,255,255,0.04);
+  --border: rgba(255,255,255,0.08);
+
+  --text-main: #ffffff;
+  --text-soft: rgba(255,255,255,0.65);
+
+  --accent: #a855f7;
+  --pink: #ec4899;
+  --orange: #f97316;
+
+  --gradient: linear-gradient(135deg, #a855f7, #ec4899, #f97316);
+}
+
+/* ---------- RESET ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: radial-gradient(circle at 20% 20%, #0f0f1a, #050509 70%);
+  color: var(--text-main);
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+}
+
+/* ---------- GLOBAL GLOW ---------- */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 10% 20%, rgba(168,85,247,0.08), transparent),
+    radial-gradient(circle at 90% 80%, rgba(236,72,153,0.08), transparent);
+  z-index: -1;
+}
+
+/* ---------- NAVBAR ---------- */
+.navbar {
+  position: fixed;
+  width: 100%;
+  top: 0;
+  padding: 16px 50px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  background: rgba(10,10,20,0.7);
+  backdrop-filter: blur(25px);
+  border-bottom: 1px solid var(--border);
+
+  z-index: 1000;
+}
+
+.logo {
+  font-size: 26px;
+  font-weight: 800;
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+}
+
+.nav-links a {
+  color: var(--text-soft);
+  text-decoration: none;
+  font-size: 13px;
+  transition: 0.3s;
+}
+
+.nav-links a:hover {
+  color: white;
+}
+
+/* ---------- BUTTON ---------- */
+.btn-primary {
+  padding: 14px 32px;
+  border-radius: 999px;
+  border: none;
+  color: white;
+  font-weight: 600;
+
+  background: linear-gradient(135deg, #a855f7, #ec4899, #f97316);
+  background-size: 300% 300%;
+
+  animation: gradientMove 6s infinite;
+
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 20px rgba(168,85,247,0.6),
+    0 0 40px rgba(236,72,153,0.4);
+}
+
+/* ---------- HERO ---------- */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 120px 50px;
+
+  background:
+    radial-gradient(circle at 30% 40%, rgba(168,85,247,0.15), transparent),
+    radial-gradient(circle at 70% 60%, rgba(236,72,153,0.12), transparent),
+    #050509;
+}
+
+.hero-content {
+  max-width: 700px;
+  animation: fadeUp 1s ease;
+}
+
+.hero h1 {
+  font-size: 72px;
+  font-weight: 900;
+  line-height: 1.1;
+
+  background: linear-gradient(135deg, #c084fc, #ec4899, #fb923c);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  text-shadow: 0 0 40px rgba(168,85,247,0.3);
+}
+
+.hero p {
+  margin-top: 20px;
+  color: var(--text-soft);
+  max-width: 500px;
+}
+
+.hero button {
+  margin-top: 30px;
+}
+
+/* ---------- GLASS CARD ---------- */
+.glass {
+  background: var(--glass);
+  backdrop-filter: blur(25px);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.5);
+}
+
+/* ---------- PRODUCT CARD ---------- */
+.product-card {
+  padding: 20px;
+  border-radius: 16px;
+  transition: 0.3s;
+  cursor: pointer;
+
+  background: var(--glass);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border);
+}
+
+.product-card:hover {
+  transform: translateY(-10px);
+  box-shadow:
+    0 10px 40px rgba(168,85,247,0.3),
+    0 0 30px rgba(236,72,153,0.2);
+}
+
+.product-name {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.product-price {
+  margin-top: 8px;
+  font-weight: 800;
+
+  background: linear-gradient(135deg, #fbbf24, #f97316);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ---------- ANIMATIONS ---------- */
+@keyframes gradientMove {
+  0% { background-position: 0% }
+  50% { background-position: 100% }
+  100% { background-position: 0% }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- SCROLLBAR ---------- */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #a855f7, #ec4899);
+  border-radius: 10px;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 42px;
+  }
+
+  .navbar {
+    padding: 15px 20px;
+  }
+
+  .hero {
+    padding: 100px 20px;
+  }
+}
+
+
