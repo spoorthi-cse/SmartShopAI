@@ -117,13 +117,6 @@ function ProductDetail({ setCartCount, showToast }) {
     }
   };
 
-  const panel = {
-    background: 'rgba(255,255,255,0.035)',
-    border: '1px solid rgba(255,255,255,0.08)',
-    borderRadius: 18,
-    backdropFilter: 'blur(14px)'
-  };
-
   const muted = 'rgba(255,255,255,0.48)';
 
   if (loading) {
@@ -662,7 +655,6 @@ function ProductDetail({ setCartCount, showToast }) {
         }
       `}</style>
 
-      {/* Breadcrumb */}
       <div className="pd-breadcrumb">
         <Link to="/">Home</Link>
         <span>›</span>
@@ -675,10 +667,8 @@ function ProductDetail({ setCartCount, showToast }) {
         <span style={{ color: 'white' }}>{product.name}</span>
       </div>
 
-      {/* Main Product */}
       <div className="pd-main">
 
-        {/* Image */}
         <div className="pd-image-box">
           {product.featured && (
             <span className="pd-featured">★ FEATURED</span>
@@ -697,7 +687,6 @@ function ProductDetail({ setCartCount, showToast }) {
           )}
         </div>
 
-        {/* Information */}
         <div className="pd-info">
 
           <div className="pd-category">
@@ -719,7 +708,6 @@ function ProductDetail({ setCartCount, showToast }) {
             )}
           </div>
 
-          {/* Price */}
           <div className="pd-price-box">
             <div className="pd-price">
               ₹{formatPrice(product.price)}
@@ -730,7 +718,6 @@ function ProductDetail({ setCartCount, showToast }) {
             </div>
           </div>
 
-          {/* Availability */}
           <div className="pd-meta-grid">
             <div className="pd-meta">
               <div className="pd-meta-label">Availability</div>
@@ -748,7 +735,6 @@ function ProductDetail({ setCartCount, showToast }) {
             </div>
           </div>
 
-          {/* Quantity */}
           <div className="pd-quantity-label">SELECT QUANTITY</div>
 
           <div className="pd-quantity">
@@ -780,7 +766,6 @@ function ProductDetail({ setCartCount, showToast }) {
             </p>
           )}
 
-          {/* Actions */}
           <div className="pd-action-grid">
             <button
               className="pd-primary-btn"
@@ -799,7 +784,6 @@ function ProductDetail({ setCartCount, showToast }) {
             </button>
           </div>
 
-          {/* Trust */}
           <div className="pd-trust-grid">
             <div className="pd-trust">🔒 Secure Payment</div>
             <div className="pd-trust">♻️ Easy Returns</div>
@@ -809,7 +793,6 @@ function ProductDetail({ setCartCount, showToast }) {
         </div>
       </div>
 
-      {/* Details Tabs */}
       <section className="pd-section">
         <div className="pd-tabs">
           {['description', 'specifications', 'reviews'].map(tab => (
@@ -878,7 +861,6 @@ function ProductDetail({ setCartCount, showToast }) {
         </div>
       </section>
 
-      {/* Related Products */}
       {related.length > 0 && (
         <section className="pd-related">
           <h2 className="pd-related-title">

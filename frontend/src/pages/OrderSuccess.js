@@ -1,15 +1,22 @@
+
 import { useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 
 function OrderSuccess() {
   const [visible, setVisible] = useState(false);
   const [confetti, setConfetti] = useState([]);
-  const navigate = useNavigate();
 
   useEffect(() => {
-    setTimeout(() => setVisible(true), 100);
+    const timer = setTimeout(() => setVisible(true), 100);
 
-    const colors = ['#a855f7', '#ec4899', '#f97316', '#22c55e', '#fbbf24', '#6366f1'];
+    const colors = [
+      '#a855f7',
+      '#ec4899',
+      '#f97316',
+      '#22c55e',
+      '#fbbf24',
+      '#6366f1'
+    ];
 
     const particles = Array.from({ length: 40 }, (_, i) => ({
       id: i,
@@ -23,9 +30,7 @@ function OrderSuccess() {
 
     setConfetti(particles);
 
-    // ✅ Optional auto redirect after 5 sec
-    // setTimeout(() => navigate('/orders'), 5000);
-
+    return () => clearTimeout(timer);
   }, []);
 
   return (
@@ -60,7 +65,6 @@ function OrderSuccess() {
         transform: visible ? 'translateY(0)' : 'translateY(30px)',
         transition: 'all 0.8s ease'
       }}>
-
         <h1 style={{ fontSize: 48, marginBottom: 10 }}>
           🎉 Order Placed!
         </h1>
